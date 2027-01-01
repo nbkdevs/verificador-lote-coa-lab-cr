@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Verificador de Lote y Pureza COA",
+  "version": "1.0.0",
+  "description": "Valida registros COA de laboratorio: pureza HPLC, tolerancia de espectrometría de masas y masa neta corregida.",
+  "permissions": [],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Verificador de Lote y Pureza COA",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8" /><title>Verificador de Lote y Pureza COA</title>
+<style>
+  body { font-family:system-ui,sans-serif; background:#0b1320; color:#edf2f7; margin:0; padding:24px; }
+  .box { max-width:680px; margin:0 auto; background:#131f33; border:1px solid #223452; border-radius:12px; padding:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  label { display:block; font-size:.82rem; color:#9fb0c7; margin-bottom:4px; }
+  input { width:100%; padding:8px; border-radius:6px; border:1px solid #2d4266; background:#0d1729; color:#edf2f7; box-sizing:border-box; }
+  .out { margin-top:14px; padding:12px; background:#0d1729; border-radius:8px; }
+  a { color:#fb923c; }
+</style></head>
+<body><div class="box">
+  <h1>Verificador de Lote y Pureza COA</h1>
+  <div class="grid">
+    <div><label>Pureza HPLC (%)</label><input id="p" type="number" step="0.1" value="99.1" /></div>
+    <div><label>Umbral HPLC (%)</label><input id="u" type="number" step="0.1" value="98.0" /></div>
+    <div><label>Masa teórica (Da)</label><input id="mt" type="number" step="0.01" value="1419.53" /></div>
+    <div><label>Masa observada MS (Da)</label><input id="mo" type="number" step="0.01" value="1419.60" /></div>
+    <div><label>Masa bruta vial (mg)</label><input id="mb" type="number" step="0.1" value="5.0" /></div>
+    <div><label>Contenido neto (%)</label><input id="cn" type="number" step="0.5" value="88.0" /></div>
+  </div>
+  <div class="out" id="out"></div>
+  <p style="font-size:.8rem;color:#9fb0c7;margin-top:14px;">Solo para uso en laboratorio e investigación. No es consejo médico. · <a href="https://peptides.co.cr/peptide-category/copper-dermatological-peptides/">péptidos de cobre para investigación en Costa Rica</a></p>
+</div>
+<script type="module">
+import { evaluarCoa } from "./core.js";
+const ids = ["p","u","mt","mo","mb","cn"];
+function go() {
+  const r = evaluarCoa({ purezaHplcPct: +p.value, umbralPurezaPct: +u.value, masaTeoricaDa: +mt.value, masaObservadaDa: +mo.value, masaBrutaMg: +mb.value, contenidoNetoPct: +cn.value });
+  out.innerHTML = "<strong>" + (r.aprobado ? "APROBADO" : "OBSERVADO") + "</strong> (" + r.grado + ")<br>Delta MS: " + r.deltaDa + " Da (" + r.errorPpm + " ppm)<br>Masa neta estimada: " + r.masaNetaMg + " mg";
+}
+ids.forEach(i => document.getElementById(i).addEventListener("input", go));
+go();
+</script></body></html>

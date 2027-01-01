@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8" /><title>Verificador de Lote y Pureza COA</title>
+<style>
+  body { width:340px; margin:0; padding:14px; font-family:system-ui,sans-serif; background:#0b1320; color:#edf2f7; }
+  h1 { font-size:1.05rem; margin:0 0 10px; color:#f58220; }
+  .g { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  label { display:block; font-size:.75rem; color:#9fb0c7; margin-bottom:2px; }
+  input { width:100%; padding:6px; border-radius:6px; border:1px solid #2d4266; background:#131f33; color:#edf2f7; box-sizing:border-box; }
+  .res { margin-top:10px; padding:10px; background:#131f33; border:1px solid #223452; border-radius:8px; font-size:.84rem; }
+  .foot { margin-top:8px; font-size:.72rem; color:#9fb0c7; }
+</style></head>
+<body>
+  <h1>Verificador de Lote y Pureza COA</h1>
+  <div class="g">
+    <div><label>Pureza HPLC (%)</label><input id="p" type="number" step="0.1" value="99.1" /></div>
+    <div><label>Umbral (%)</label><input id="u" type="number" step="0.1" value="98.0" /></div>
+    <div><label>Masa teórica (Da)</label><input id="mt" type="number" step="0.01" value="1419.53" /></div>
+    <div><label>Masa MS (Da)</label><input id="mo" type="number" step="0.01" value="1419.60" /></div>
+    <div><label>Masa bruta (mg)</label><input id="mb" type="number" step="0.1" value="5.0" /></div>
+    <div><label>Contenido neto (%)</label><input id="cn" type="number" step="0.5" value="88.0" /></div>
+  </div>
+  <div class="res" id="res"></div>
+  <div class="foot">Solo para uso en laboratorio e investigación. No es consejo médico.</div>
+  <script type="module" src="popup.js"></script>
+</body></html>
